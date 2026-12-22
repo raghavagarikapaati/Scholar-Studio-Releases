@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Scholar Studio v1.3.0 — Research Writing, Made Simple</title>
   <meta name="description" content="Write, format, and export publish-ready IEEE and academic research papers right on your Windows PC — zero LaTeX headaches, zero accounts, and 100% private." />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%230F172A'/%3E%3Cstop offset='.58' stop-color='%230369A1'/%3E%3Cstop offset='1' stop-color='%230F766E'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='32' height='32' rx='8' fill='url(%23g)'/%3E%3Cg fill='none' stroke='%23FFFFFF' stroke-width='2' stroke-linecap='round' stroke-linejoin='round' transform='translate(4,4)'%3E%3Cpath d='M22 10L12 5 2 10l10 5 10-5z'/%3E%3Cpath d='M6 12v5c3 3 9 3 12 0v-5'/%3E%3Cline x1='22' y1='10' x2='22' y2='16' stroke='%23FB923C' stroke-width='2.2'/%3E%3Ccircle cx='22' cy='17' r='1.3' fill='%23FB923C' stroke='none'/%3E%3C/g%3E%3C/svg%3E" />
 
   <!-- OpenGraph / Social Sharing -->
   <meta property="og:type" content="website" />
@@ -146,15 +147,19 @@
       flex-shrink: 0;
     }
     .brand-mark {
-      width: 30px;
-      height: 30px;
-      border-radius: 8px;
-      background: linear-gradient(135deg, #0369A1 0%, #0F766E 58%, #0EA5E9 100%);
+      width: 32px;
+      height: 32px;
+      border-radius: 9px;
+      background: linear-gradient(145deg, #0F172A 0%, #0369A1 58%, #0F766E 100%);
       color: #FFFFFF;
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      box-shadow: 0 4px 10px rgba(3, 105, 161, 0.22);
+      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.24);
+      flex-shrink: 0;
+    }
+    .brand-word-accent {
+      color: var(--sky-dark);
     }
     .ver-badge {
       font-family: var(--font-mono);
@@ -1173,14 +1178,14 @@
     <div class="container nav-inner">
       <a class="brand" href="#">
         <span class="brand-mark" aria-hidden="true">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
             <path d="M22 10L12 5 2 10l10 5 10-5z"/>
             <path d="M6 12v5c3 3 9 3 12 0v-5"/>
-            <line x1="22" y1="10" x2="22" y2="16" stroke="#FDBA74" stroke-width="2.2"/>
-            <circle cx="22" cy="17" r="1.3" fill="#FDBA74" stroke="none"/>
+            <line x1="22" y1="10" x2="22" y2="16" stroke="#FB923C" stroke-width="2.2"/>
+            <circle cx="22" cy="17" r="1.4" fill="#FB923C" stroke="none"/>
           </svg>
         </span>
-        <span>Scholar Studio</span>
+        <span>Scholar <span class="brand-word-accent">Studio</span></span>
         <span id="nav-version" class="ver-badge">v1.3.0</span>
       </a>
 
