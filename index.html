@@ -1837,7 +1837,7 @@
         document.getElementById('nav-version').textContent = rel.tag_name;
         document.getElementById('footer-ver').textContent = rel.tag_name;
         document.getElementById('version-badge').querySelector('span:last-child').textContent = 'Offline Desktop App · ' + rel.tag_name;
-        var exe = (rel.assets || []).find(function (a) { return /\.exe$/i.test(a.name) && !/portable/i.test(a.name); })
+        var exe = (rel.assets || []).find(function (a) { return /setup.*\.exe$/i.test(a.name); })
           || (rel.assets || []).find(function (a) { return /\.exe$/i.test(a.name); });
         var dlUrl = (exe && exe.browser_download_url) || rel.html_url;
         if (dlUrl) {
