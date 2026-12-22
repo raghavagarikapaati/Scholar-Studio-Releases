@@ -3,21 +3,23 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Scholar Studio — Offline Research Writing &amp; IEEE/Scopus Workspace</title>
-  <meta name="description" content="Offline-first desktop workspace for researchers: Outline, Config, Journal, BibTeX/RIS, Shield Readiness Scorecard, Scholar Guide, 8 contrast-locked themes, and 1:1 PDF/DOCX/LaTeX export." />
+  <title>Scholar Studio — Simple Offline Research Writing &amp; Publish-Ready App</title>
+  <meta name="description" content="Write publish-ready research papers offline without LaTeX headaches. Interactive tour of Outline, Config, Journal, Vault, Shield, Edit in Preview, Scholar Guide, and 8 comfort themes." />
   <style>
     :root {
-      --page-bg: #F5F7FA;
+      --page-bg: #F0F9FF;
       --surface: #FFFFFF;
-      --surface-sub: #F1F5F9;
-      --navy: #142D4E;
-      --navy-deep: #0F233D;
-      --text: #172033;
-      --muted: #475569;
-      --border: #E2E8F0;
-      --primary: #2563EB;
-      --primary-hover: #1D4ED8;
-      --secondary: #0F766E;
+      --surface-sub: #E0F2FE;
+      --sky: #0284C7;
+      --sky-bright: #0EA5E9;
+      --sky-dark: #0369A1;
+      --orange: #C2410C;
+      --orange-bright: #F97316;
+      --orange-soft: #FFF7ED;
+      --navy: #0F172A;
+      --text: #0F172A;
+      --muted: #334155;
+      --border: #BAE6FD;
 
       /* Interactive 3-Pane Mockup Theme Tokens (default: Academic Blue) */
       --mk-app: #F5F7FA;
@@ -41,12 +43,12 @@
     body {
       margin: 0;
       font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      background: var(--page-bg);
+      background: linear-gradient(180deg, #E0F2FE 0%, #F0F9FF 26%, #FFFFFF 68%, #FFF7ED 100%);
       color: var(--text);
-      line-height: 1.55;
+      line-height: 1.6;
       -webkit-font-smoothing: antialiased;
     }
-    .container { max-width: 1160px; margin: 0 auto; padding: 0 20px; }
+    .container { max-width: 1180px; margin: 0 auto; padding: 0 20px; }
 
     /* Sticky Header */
     .site-header {
@@ -58,7 +60,7 @@
       border-bottom: 1px solid var(--border);
     }
     .nav-bar {
-      height: 60px;
+      height: 62px;
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -69,16 +71,16 @@
       align-items: center;
       gap: 10px;
       text-decoration: none;
-      color: var(--text);
+      color: var(--navy);
       font-weight: 700;
       font-size: 16px;
       flex-shrink: 0;
     }
     .brand-mark {
-      width: 28px;
-      height: 28px;
-      border-radius: 6px;
-      background: var(--navy);
+      width: 30px;
+      height: 30px;
+      border-radius: 7px;
+      background: linear-gradient(135deg, #0369A1 0%, #0EA5E9 100%);
       color: #FFFFFF;
       display: inline-flex;
       align-items: center;
@@ -86,12 +88,12 @@
     }
     .ver-pill {
       font-size: 11px;
-      font-weight: 600;
-      padding: 2px 8px;
+      font-weight: 700;
+      padding: 2px 9px;
       border-radius: 999px;
-      background: var(--surface-sub);
-      border: 1px solid var(--border);
-      color: var(--secondary);
+      background: var(--orange-soft);
+      border: 1px solid #FDBA74;
+      color: var(--orange);
     }
     .nav-links {
       display: flex;
@@ -100,176 +102,198 @@
     }
     .nav-links a {
       font-size: 13.5px;
-      font-weight: 500;
+      font-weight: 600;
       color: var(--muted);
       text-decoration: none;
     }
-    .nav-links a:hover { color: var(--text); }
+    .nav-links a:hover { color: var(--sky-dark); }
+
     .btn-primary {
       display: inline-flex;
       align-items: center;
       gap: 8px;
-      background: var(--primary);
+      background: var(--orange);
       color: #FFFFFF;
-      padding: 9px 16px;
-      border-radius: 6px;
+      padding: 10px 18px;
+      border-radius: 8px;
       font-size: 13.5px;
-      font-weight: 600;
+      font-weight: 700;
       text-decoration: none;
       border: 1px solid transparent;
       cursor: pointer;
-      white-space: nowrap;
+      transition: background 0.15s ease, transform 0.12s ease;
     }
-    .btn-primary:hover { background: var(--primary-hover); }
+    .btn-primary:hover { background: #9A3412; transform: translateY(-1px); }
+    .btn-sky {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--sky-dark);
+      color: #FFFFFF;
+      padding: 10px 18px;
+      border-radius: 8px;
+      font-size: 13.5px;
+      font-weight: 700;
+      text-decoration: none;
+      border: 1px solid transparent;
+      cursor: pointer;
+      transition: background 0.15s ease;
+    }
+    .btn-sky:hover { background: #075985; }
     .btn-secondary {
       display: inline-flex;
       align-items: center;
       gap: 8px;
       background: var(--surface);
-      color: var(--text);
-      padding: 9px 16px;
-      border-radius: 6px;
+      color: var(--navy);
+      padding: 10px 18px;
+      border-radius: 8px;
       font-size: 13.5px;
       font-weight: 600;
       text-decoration: none;
       border: 1px solid var(--border);
+      cursor: pointer;
     }
     .btn-secondary:hover { background: var(--surface-sub); }
 
     /* Hero */
-    .hero { padding: 48px 0 36px; }
+    .hero { padding: 48px 0 40px; }
     .hero-grid {
       display: grid;
-      grid-template-columns: 1.02fr 1.28fr;
-      gap: 32px;
+      grid-template-columns: 1.02fr 1.12fr;
+      gap: 34px;
       align-items: center;
     }
-    .hero-grid > div { min-width: 0; }
     .hero-badge {
       display: inline-flex;
       align-items: center;
-      gap: 6px;
+      gap: 7px;
       font-size: 12px;
-      font-weight: 600;
-      padding: 4px 10px;
-      border-radius: 999px;
+      font-weight: 700;
+      color: var(--sky-dark);
       background: var(--surface);
       border: 1px solid var(--border);
-      color: var(--secondary);
+      padding: 4px 12px;
+      border-radius: 999px;
       margin-bottom: 14px;
     }
+    .hero-badge-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--orange-bright);
+    }
     h1 {
-      font-size: 36px;
+      margin: 0 0 14px;
+      font-size: 38px;
       line-height: 1.15;
       letter-spacing: -0.025em;
-      margin: 0 0 14px;
+      color: var(--navy);
     }
+    .hero-accent { color: var(--sky-dark); }
     .hero-sub {
-      font-size: 15.5px;
-      color: var(--muted);
       margin: 0 0 22px;
-      max-width: 500px;
-    }
-    .cta-row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
-    .hero-meta {
-      margin-top: 12px;
-      font-size: 12.5px;
+      font-size: 16px;
       color: var(--muted);
+      max-width: 530px;
     }
+    .cta-row { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 14px; }
+    .hero-meta { font-size: 12.5px; color: var(--muted); font-weight: 500; }
 
-    /* 3-Pane Desktop Window Mockup */
+    /* Hero 3-Pane Mockup */
     .desktop-window {
-      border-radius: 10px;
+      border-radius: 12px;
       border: 1px solid var(--mk-border);
       background: var(--mk-app);
       color: var(--mk-text);
       overflow: hidden;
-      transition: background-color 180ms ease, color 180ms ease, border-color 180ms ease;
+      box-shadow: 0 16px 40px rgba(3, 105, 161, 0.14);
+      transition: background 0.2s ease, border-color 0.2s ease;
     }
     .win-chrome {
       height: 30px;
-      padding: 0 10px;
-      background: var(--mk-sub);
-      border-bottom: 1px solid var(--mk-border);
+      padding: 0 12px;
       display: flex;
       align-items: center;
       justify-content: space-between;
+      background: var(--mk-sub);
+      border-bottom: 1px solid var(--mk-border);
       font-size: 11px;
       color: var(--mk-muted);
+      font-weight: 600;
     }
-    .win-dots { display: flex; gap: 6px; }
-    .win-dot { width: 9px; height: 9px; border-radius: 50%; border: 1px solid var(--mk-border); background: var(--mk-surface); }
+    .win-dots { display: flex; gap: 5px; }
+    .win-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--mk-border); }
     .win-topbar {
-      padding: 6px 10px;
-      background: var(--mk-surface);
-      border-bottom: 1px solid var(--mk-border);
+      padding: 7px 10px;
       display: flex;
-      flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
       gap: 6px;
-      font-size: 11px;
+      background: var(--mk-surface);
+      border-bottom: 1px solid var(--mk-border);
+      font-size: 10.5px;
+      flex-wrap: wrap;
     }
     .mk-pill {
-      padding: 3px 7px;
+      padding: 3px 8px;
       border-radius: 4px;
       border: 1px solid var(--mk-border);
       background: var(--mk-sub);
       color: var(--mk-text);
-      font-weight: 500;
-      white-space: nowrap;
-    }
-    .mk-pill-sec {
-      padding: 3px 7px;
-      border-radius: 4px;
-      background: var(--mk-secondary);
-      color: var(--mk-secondary-fg);
       font-weight: 600;
-      white-space: nowrap;
     }
     .mk-pill-pri {
-      padding: 3px 8px;
+      padding: 3px 9px;
       border-radius: 4px;
       background: var(--mk-primary);
       color: var(--mk-primary-fg);
       font-weight: 600;
-      white-space: nowrap;
+    }
+    .mk-pill-sec {
+      padding: 3px 9px;
+      border-radius: 4px;
+      background: var(--mk-secondary);
+      color: var(--mk-secondary-fg);
+      font-weight: 600;
     }
     .win-panes {
       display: grid;
-      grid-template-columns: 0.9fr 1.15fr 1.15fr;
-      min-height: 270px;
+      grid-template-columns: 118px 1fr 142px;
+      min-height: 224px;
     }
     .mk-sidebar {
       background: var(--mk-sidebar);
       color: var(--mk-sidebar-fg);
-      padding: 10px 8px;
+      padding: 8px 6px;
       border-right: 1px solid var(--mk-border);
-      font-size: 11px;
+      font-size: 10px;
     }
     .mk-tabs {
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 3px;
-      margin-bottom: 10px;
-      font-size: 10px;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 2px;
+      margin-bottom: 8px;
+      padding-bottom: 6px;
+      border-bottom: 1px solid rgba(255,255,255,0.14);
     }
     .mk-tab {
-      text-align: center;
-      padding: 3px 2px;
+      padding: 2px 3px;
       border-radius: 3px;
       color: var(--mk-sidebar-muted);
-    }
-    .mk-tab.active {
-      background: var(--mk-sidebar-active);
-      color: var(--mk-sidebar-fg);
       font-weight: 600;
+      font-size: 8.5px;
+      text-align: center;
     }
+    .mk-tab.active { background: var(--mk-sidebar-active); color: var(--mk-sidebar-fg); }
     .mk-node {
       padding: 5px 6px;
       border-radius: 4px;
-      margin-bottom: 4px;
+      margin-bottom: 3px;
       color: var(--mk-sidebar-muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
     .mk-node.active {
       background: var(--mk-sidebar-active);
@@ -277,153 +301,498 @@
       font-weight: 600;
     }
     .mk-editor {
+      padding: 9px 10px;
       background: var(--mk-app);
-      padding: 8px;
       border-right: 1px solid var(--mk-border);
       display: flex;
       flex-direction: column;
-      gap: 7px;
-      font-size: 11px;
+      gap: 8px;
     }
     .mk-toolbar {
       display: flex;
       gap: 4px;
-      padding: 4px;
-      border-radius: 4px;
+      padding: 4px 6px;
+      border-radius: 5px;
       background: var(--mk-surface);
       border: 1px solid var(--mk-border);
     }
     .mk-tbtn {
       padding: 2px 6px;
       border-radius: 3px;
-      border: 1px solid var(--mk-border);
+      font-size: 9.5px;
+      font-weight: 700;
       background: var(--mk-sub);
       color: var(--mk-text);
-      font-size: 10px;
-      font-weight: 600;
+      border: 1px solid var(--mk-border);
     }
     .mk-docbox {
-      flex: 1;
       background: var(--mk-surface);
       border: 1px solid var(--mk-border);
-      border-radius: 4px;
+      border-radius: 5px;
       padding: 8px;
+      font-size: 10px;
+      line-height: 1.45;
       color: var(--mk-text);
+      flex: 1;
     }
     .mk-docbox-label {
-      font-size: 10px;
-      font-weight: 600;
+      font-size: 9px;
+      font-weight: 700;
       color: var(--mk-muted);
       text-transform: uppercase;
       margin-bottom: 4px;
     }
+    /* A4 paper always locked to crisp white */
     .mk-preview {
+      padding: 8px;
       background: var(--mk-sub);
-      padding: 10px;
       display: flex;
-      flex-direction: column;
-      gap: 6px;
+      align-items: stretch;
+      justify-content: center;
     }
     .mk-a4 {
-      flex: 1;
+      width: 100%;
       background: #FFFFFF;
       color: #111827;
       border: 1px solid #CBD5E1;
       border-radius: 3px;
-      padding: 10px;
+      padding: 8px;
       font-family: Georgia, "Times New Roman", serif;
-      font-size: 9.5px;
-      line-height: 1.35;
+      font-size: 8px;
+      line-height: 1.32;
     }
-    .mk-a4-title { font-weight: 700; text-align: center; font-size: 10px; margin-bottom: 3px; }
-    .mk-a4-auth { text-align: center; font-size: 8.5px; color: #475569; margin-bottom: 7px; }
-    .mk-a4-cols { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .mk-a4-title { font-weight: 700; text-align: center; font-size: 9px; margin-bottom: 3px; }
+    .mk-a4-auth { text-align: center; font-size: 7px; color: #475569; margin-bottom: 6px; }
+    .mk-a4-cols { display: grid; grid-template-columns: 1fr 1fr; gap: 5px; }
 
-    /* Interactive 8-Theme Switcher Strip */
+    /* Theme Switcher Strip */
     .theme-strip {
-      margin-top: 14px;
-      padding: 10px 12px;
+      margin-top: 12px;
       background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: 8px;
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
+      border-radius: 10px;
+      padding: 10px 12px;
     }
-    .theme-strip-label { font-size: 12px; font-weight: 600; color: var(--muted); }
+    .theme-strip-label {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--sky-dark);
+      margin-bottom: 8px;
+      display: block;
+    }
     .theme-pills { display: flex; flex-wrap: wrap; gap: 6px; }
     .theme-pill {
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      padding: 5px 10px;
+      padding: 4px 9px;
       border-radius: 999px;
       border: 1px solid var(--border);
-      background: var(--surface-sub);
-      color: var(--text);
-      font-size: 12px;
-      font-weight: 500;
+      background: var(--surface);
+      color: var(--navy);
+      font-size: 11.5px;
+      font-weight: 600;
       cursor: pointer;
     }
+    .theme-pill:hover { background: var(--surface-sub); }
     .theme-pill.active {
-      background: var(--navy);
+      background: var(--sky-dark);
       color: #FFFFFF;
-      border-color: var(--navy);
+      border-color: var(--sky-dark);
     }
     .swatches { display: inline-flex; gap: 3px; }
-    .swatch { width: 8px; height: 8px; border-radius: 50%; border: 1px solid rgba(0, 0, 0, 0.15); }
+    .swatch { width: 8px; height: 8px; border-radius: 50%; border: 1px solid rgba(0,0,0,0.2); }
+    .theme-pill.active .swatch { border-color: rgba(255,255,255,0.8); }
 
     /* Sections */
-    .section { padding: 48px 0; border-top: 1px solid var(--border); }
-    .section-alt { background: var(--surface); }
-    .section-head { margin-bottom: 24px; max-width: 680px; }
+    .section { padding: 54px 0; border-top: 1px solid var(--border); }
+    .section-sky { background: linear-gradient(180deg, #E0F2FE 0%, #F0F9FF 100%); }
+    .section-white { background: #FFFFFF; }
+    .section-warm { background: linear-gradient(180deg, #FFF7ED 0%, #FFFFFF 100%); }
+    .section-head { max-width: 720px; margin-bottom: 26px; }
     .section-kicker {
-      font-size: 12px;
+      display: inline-block;
+      font-size: 11.5px;
       font-weight: 700;
       text-transform: uppercase;
-      letter-spacing: 0.05em;
-      color: var(--secondary);
-      margin-bottom: 6px;
+      letter-spacing: 0.06em;
+      color: var(--orange);
+      background: var(--orange-soft);
+      border: 1px solid #FDBA74;
+      padding: 3px 10px;
+      border-radius: 999px;
+      margin-bottom: 10px;
     }
-    h2 { font-size: 26px; line-height: 1.25; margin: 0 0 8px; letter-spacing: -0.015em; }
+    h2 { margin: 0 0 8px; font-size: 27px; letter-spacing: -0.02em; color: var(--navy); }
     .section-desc { margin: 0; font-size: 15px; color: var(--muted); }
 
-    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; }
-    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 16px; }
+    /* Interactive Video-Style Tour Player */
+    .tour-shell {
+      background: #FFFFFF;
+      border: 2px solid #7DD3FC;
+      border-radius: 14px;
+      overflow: hidden;
+      box-shadow: 0 18px 42px rgba(2, 132, 199, 0.14);
+    }
+    .tour-controls-bar {
+      background: #0F172A;
+      color: #F8FAFC;
+      padding: 12px 16px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .tour-ctrl-left { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .tour-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
+      border-radius: 6px;
+      border: 1px solid #334155;
+      background: #1E293B;
+      color: #F8FAFC;
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .tour-btn:hover { background: #334155; }
+    .tour-btn-play {
+      background: var(--orange);
+      border-color: var(--orange);
+      color: #FFFFFF;
+    }
+    .tour-btn-play:hover { background: #9A3412; }
+    .tour-step-badge {
+      font-size: 12px;
+      font-weight: 700;
+      color: #7DD3FC;
+      background: #1E293B;
+      padding: 4px 10px;
+      border-radius: 999px;
+      border: 1px solid #334155;
+    }
+    .tour-progress-track {
+      height: 5px;
+      background: #E0F2FE;
+      width: 100%;
+    }
+    .tour-progress-fill {
+      height: 100%;
+      width: 12.5%;
+      background: linear-gradient(90deg, #0EA5E9 0%, #F97316 100%);
+      transition: width 0.35s ease;
+    }
+    .tour-chapters {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      padding: 12px 16px;
+      background: #F8FAFC;
+      border-bottom: 1px solid var(--border);
+    }
+    .tour-chap-btn {
+      padding: 6px 11px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: #FFFFFF;
+      color: var(--navy);
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .tour-chap-btn:hover { background: var(--surface-sub); }
+    .tour-chap-btn.active {
+      background: var(--sky-dark);
+      color: #FFFFFF;
+      border-color: var(--sky-dark);
+    }
+
+    /* Interactive Stage inside Tour */
+    .tour-stage {
+      position: relative;
+      background: #F1F5F9;
+      padding: 14px;
+      border-bottom: 1px solid var(--border);
+    }
+    .tour-app-frame {
+      position: relative;
+      background: #FFFFFF;
+      border: 1px solid #CBD5E1;
+      border-radius: 10px;
+      overflow: hidden;
+    }
+    .tour-app-topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 8px 12px;
+      background: #FFFFFF;
+      border-bottom: 1px solid #E2E8F0;
+      font-size: 11.5px;
+      flex-wrap: wrap;
+    }
+    .tour-app-panes {
+      display: grid;
+      grid-template-columns: 235px 1fr 250px;
+      min-height: 290px;
+    }
+    .tour-sidebar {
+      background: #142D4E;
+      color: #F1F5F9;
+      display: flex;
+      flex-direction: column;
+      border-right: 1px solid #CBD5E1;
+    }
+    .tour-sb-tabs {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      border-bottom: 1px solid rgba(255,255,255,0.14);
+      background: #0F233D;
+    }
+    .tour-sb-tab {
+      padding: 8px 2px;
+      text-align: center;
+      font-size: 10px;
+      font-weight: 600;
+      color: #CBD5E1;
+      border-bottom: 2px solid transparent;
+    }
+    .tour-sb-tab.active {
+      color: #FFFFFF;
+      background: #1E3A5F;
+      border-bottom-color: #F97316;
+    }
+    .tour-sb-body {
+      padding: 10px;
+      font-size: 11.5px;
+      line-height: 1.45;
+      flex: 1;
+    }
+    .tour-sb-item {
+      padding: 6px 8px;
+      border-radius: 5px;
+      margin-bottom: 5px;
+      background: rgba(255,255,255,0.06);
+      border: 1px solid rgba(255,255,255,0.1);
+      color: #E2E8F0;
+      font-size: 11px;
+    }
+    .tour-sb-item.hi {
+      background: #24466D;
+      border-color: #38BDF8;
+      color: #FFFFFF;
+      font-weight: 600;
+    }
+    .tour-editor {
+      background: #F8FAFC;
+      padding: 12px;
+      border-right: 1px solid #E2E8F0;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      font-size: 12px;
+    }
+    .tour-ed-bar {
+      display: flex;
+      gap: 5px;
+      flex-wrap: wrap;
+      background: #FFFFFF;
+      border: 1px solid #E2E8F0;
+      padding: 6px 8px;
+      border-radius: 6px;
+    }
+    .tour-ed-btn {
+      padding: 3px 8px;
+      border-radius: 4px;
+      border: 1px solid #CBD5E1;
+      background: #F8FAFC;
+      font-size: 11px;
+      font-weight: 700;
+      color: #0F172A;
+    }
+    .tour-ed-card {
+      background: #FFFFFF;
+      border: 1px solid #CBD5E1;
+      border-radius: 7px;
+      padding: 11px;
+      font-size: 12px;
+      color: #1E293B;
+      flex: 1;
+    }
+    .tour-preview {
+      background: #E2E8F0;
+      padding: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      position: relative;
+    }
+    .tour-prev-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 10.5px;
+      font-weight: 700;
+      color: #0F172A;
+    }
+    .tour-prev-toggle {
+      padding: 3px 8px;
+      border-radius: 5px;
+      background: #FFFFFF;
+      border: 1px solid #94A3B8;
+      color: #0F172A;
+      font-size: 10px;
+      font-weight: 700;
+    }
+    .tour-prev-toggle.active {
+      background: #0369A1;
+      border-color: #0369A1;
+      color: #FFFFFF;
+    }
+    .tour-a4-sheet {
+      background: #FFFFFF;
+      color: #111827;
+      border: 1px solid #CBD5E1;
+      border-radius: 4px;
+      padding: 10px;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 9.5px;
+      line-height: 1.38;
+      flex: 1;
+    }
+    .tour-a4-sheet.editable-ring {
+      outline: 2px dashed #F97316;
+      outline-offset: -2px;
+    }
+
+    /* Guide Drawer Overlay inside Tour */
+    .tour-guide-drawer {
+      position: absolute;
+      right: 12px;
+      bottom: 12px;
+      width: 225px;
+      background: #FFFFFF;
+      border: 2px solid #0284C7;
+      border-radius: 8px;
+      padding: 10px;
+      box-shadow: 0 10px 24px rgba(15, 23, 42, 0.18);
+      font-size: 11px;
+      color: #0F172A;
+      display: none;
+      z-index: 5;
+    }
+    .tour-guide-drawer.visible { display: block; }
+
+    /* Animated Orange Spotlight Pointer */
+    .tour-spotlight {
+      position: absolute;
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      border: 3px solid #F97316;
+      background: rgba(249, 115, 22, 0.18);
+      box-shadow: 0 0 0 6px rgba(249, 115, 22, 0.16);
+      transform: translate(-50%, -50%);
+      transition: left 0.45s cubic-bezier(0.22, 1, 0.36, 1), top 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+      pointer-events: none;
+      z-index: 8;
+    }
+
+    /* Caption Card under Tour */
+    .tour-caption-card {
+      padding: 18px 20px;
+      background: #FFFFFF;
+      display: grid;
+      grid-template-columns: 1.3fr 1fr;
+      gap: 18px;
+      align-items: start;
+    }
+    .tour-cap-title {
+      margin: 0 0 6px;
+      font-size: 18px;
+      color: var(--navy);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .tour-cap-where {
+      display: inline-block;
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--sky-dark);
+      background: var(--surface-sub);
+      padding: 2px 9px;
+      border-radius: 999px;
+      margin-bottom: 8px;
+    }
+    .tour-cap-desc { margin: 0; font-size: 14.5px; color: var(--muted); }
+    .tour-cap-tip {
+      background: var(--orange-soft);
+      border: 1px solid #FDBA74;
+      border-radius: 8px;
+      padding: 12px 14px;
+      font-size: 13.5px;
+      color: #7C2D12;
+    }
+    .tour-cap-tip strong { display: block; color: var(--orange); margin-bottom: 4px; font-size: 12px; text-transform: uppercase; letter-spacing: 0.04em; }
+
+    /* Grids & Cards */
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+    .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
     .card {
       background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 20px;
+      border-radius: 10px;
+      padding: 18px;
+      transition: border-color 0.15s ease, transform 0.15s ease;
     }
-    .section-alt .card { background: var(--page-bg); }
+    .card:hover { border-color: var(--sky-bright); transform: translateY(-2px); }
+    .card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 10px;
+    }
     .card-icon {
-      width: 32px;
-      height: 32px;
-      border-radius: 6px;
+      width: 34px;
+      height: 34px;
+      border-radius: 8px;
       background: var(--surface-sub);
-      border: 1px solid var(--border);
-      color: var(--navy);
+      color: var(--sky-dark);
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      margin-bottom: 12px;
     }
-    .card h3 { margin: 0 0 6px; font-size: 15.5px; }
+    .card-icon.orange {
+      background: var(--orange-soft);
+      color: var(--orange);
+    }
+    .card-where {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--sky-dark);
+      background: var(--surface-sub);
+      padding: 2px 8px;
+      border-radius: 999px;
+    }
+    .card h3 { margin: 0 0 6px; font-size: 16px; color: var(--navy); }
     .card p { margin: 0; font-size: 13.5px; color: var(--muted); }
 
     .step-num {
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      width: 24px;
-      height: 24px;
+      width: 26px;
+      height: 26px;
       border-radius: 999px;
-      background: var(--navy);
+      background: var(--orange);
       color: #FFFFFF;
-      font-size: 12px;
+      font-size: 12.5px;
       font-weight: 700;
       margin-bottom: 10px;
     }
@@ -432,19 +801,19 @@
     .req-box {
       background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: 8px;
+      border-radius: 10px;
       padding: 22px;
       display: grid;
       grid-template-columns: 1fr 1fr;
       gap: 24px;
     }
-    .req-box h3 { margin: 0 0 8px; font-size: 15.5px; }
+    .req-box h3 { margin: 0 0 8px; font-size: 15.5px; color: var(--navy); }
     .req-box p, .req-box li { font-size: 13.5px; color: var(--muted); }
     .req-box ul { margin: 0; padding-left: 18px; }
 
     /* Dark Navy Footer */
     .site-footer {
-      background: var(--navy-deep);
+      background: #0F172A;
       color: #CBD5E1;
       padding: 28px 0;
       font-size: 13.5px;
@@ -457,16 +826,20 @@
       gap: 16px;
     }
     .footer-links { display: flex; flex-wrap: wrap; gap: 18px; }
-    .footer-links a { color: #F1F5F9; text-decoration: none; font-weight: 500; }
+    .footer-links a { color: #7DD3FC; text-decoration: none; font-weight: 600; }
     .footer-links a:hover { text-decoration: underline; }
 
-    @media (max-width: 920px) {
-      .hero-grid, .req-box { grid-template-columns: 1fr; }
+    @media (max-width: 960px) {
+      .hero-grid, .req-box, .grid-3, .tour-caption-card { grid-template-columns: 1fr; }
+      .tour-app-panes { grid-template-columns: 1fr; }
+      .tour-sidebar, .tour-editor { border-right: none; border-bottom: 1px solid #CBD5E1; }
+      .tour-spotlight { display: none; }
       .nav-links { display: none; }
     }
     @media (max-width: 640px) {
       h1 { font-size: 28px; }
-      .win-panes { grid-template-columns: 1fr; }
+      #nav-download-btn { white-space: nowrap; flex-shrink: 0; padding: 8px 12px; font-size: 12.5px; }
+      .win-panes, .grid-2 { grid-template-columns: 1fr; }
       .mk-sidebar, .mk-editor { border-right: none; border-bottom: 1px solid var(--mk-border); }
     }
   </style>
@@ -476,17 +849,17 @@
     <div class="container nav-bar">
       <a class="brand" href="#">
         <span class="brand-mark" aria-hidden="true">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>
         </span>
         <span>Scholar Studio</span>
         <span id="nav-version" class="ver-pill">v1.2.2</span>
       </a>
 
       <nav class="nav-links" aria-label="Primary">
-        <a href="#workspace">Workspace</a>
-        <a href="#how-it-works">How It Works</a>
-        <a href="#features">Features</a>
-        <a href="#themes">Themes</a>
+        <a href="#tour">Interactive Tour</a>
+        <a href="#workspace">Inside the App</a>
+        <a href="#how-it-works">3 Easy Steps</a>
+        <a href="#features">Why Use It</a>
         <a href="https://github.com/raghavagarikapaati/Scholar-Studio-Releases/releases">Release Notes</a>
       </nav>
 
@@ -497,31 +870,34 @@
   </header>
 
   <main>
-    <!-- HERO + INTERACTIVE 3-PANE DESKTOP MOCKUP -->
+    <!-- HERO + LIVE 8-THEME DESKTOP PREVIEW -->
     <section class="hero" id="themes">
       <div class="container">
         <div class="hero-grid">
           <div>
-            <span id="version-badge" class="hero-badge">Offline Desktop App · v1.2.2</span>
-            <h1>Write camera-ready research papers without LaTeX layout headaches.</h1>
+            <span id="version-badge" class="hero-badge">
+              <span class="hero-badge-dot" aria-hidden="true"></span>
+              Offline Desktop App · v1.2.2
+            </span>
+            <h1>Write <span class="hero-accent">publish-ready</span> research papers without formatting headaches.</h1>
             <p class="hero-sub">
-              Scholar Studio is a 100% offline-first desktop workspace built for students and researchers.
-              Draft structured IEEE/Scopus manuscripts locally, verify submission readiness in real time, and export clean PDF, DOCX, and LaTeX files.
+              Scholar Studio is a simple, 100% offline Windows app for students and first-time researchers.
+              Type your sections on the left, watch your formatted journal page update live on the right, and export a clean, publish-ready PDF, Word, or LaTeX file.
             </p>
             <div class="cta-row">
               <a id="download-btn" class="btn-primary" href="https://github.com/raghavagarikapaati/Scholar-Studio-Releases/releases/latest">
                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
                 Download v1.2.2 for Windows (.exe)
               </a>
-              <a class="btn-secondary" href="https://github.com/raghavagarikapaati/Scholar-Studio-Releases/releases">
-                Release Notes
+              <a class="btn-sky" href="#tour">
+                Watch Interactive Tour
               </a>
             </div>
-            <div id="release-meta" class="hero-meta">Windows 10 / 11 (64-bit) · 100% Local Storage · No Account Required</div>
+            <div id="release-meta" class="hero-meta">Windows 10 / 11 (64-bit) · Works 100% Offline · No Sign-Up Required</div>
           </div>
 
           <div>
-            <div id="desktop-mockup" class="desktop-window" role="region" aria-label="Interactive Scholar Studio Desktop Preview">
+            <div id="desktop-mockup" class="desktop-window" role="region" aria-label="Interactive Scholar Studio Theme Preview">
               <div class="win-chrome">
                 <div class="win-dots"><span class="win-dot"></span><span class="win-dot"></span><span class="win-dot"></span></div>
                 <span id="mockup-theme-name">Scholar Studio — Academic Blue</span>
@@ -541,13 +917,13 @@
               <div class="win-panes">
                 <aside class="mk-sidebar">
                   <div class="mk-tabs">
-                    <span class="mk-tab active">Outline</span>
                     <span class="mk-tab">Config</span>
+                    <span class="mk-tab active">Outline</span>
                     <span class="mk-tab">Shield</span>
                   </div>
                   <div class="mk-node active">I. Introduction</div>
                   <div class="mk-node">II. Related Work</div>
-                  <div class="mk-node">III. Methodology</div>
+                  <div class="mk-node">III. Method</div>
                   <div class="mk-node">IV. Results</div>
                 </aside>
                 <div class="mk-editor">
@@ -560,17 +936,17 @@
                   <div class="mk-docbox">
                     <div class="mk-docbox-label">I. Introduction</div>
                     <div>
-                      Structured authoring keeps figures, callouts, and <strong>[1]</strong> citations synchronized across every page without raw preamble edits.
+                      Write in plain boxes. Your headings, figures, and <strong>[1]</strong> citations stay in order automatically.
                     </div>
                   </div>
                 </div>
                 <div class="mk-preview">
                   <div class="mk-a4">
-                    <div class="mk-a4-title">Edge-Aware Manuscript Systems</div>
-                    <div class="mk-a4-auth">A. Researcher, B. Author</div>
+                    <div class="mk-a4-title">Smart Paper Example</div>
+                    <div class="mk-a4-auth">A. Student, B. Mentor</div>
                     <div class="mk-a4-cols">
-                      <div><strong>Abstract—</strong>Zero-config formatting with deterministic readiness checks [1].</div>
-                      <div><strong>I. Introduction—</strong>Live A4 parity guarantees clean .pdf and .docx output.</div>
+                      <div><strong>Abstract—</strong>Clean two-column layout ready for review [1].</div>
+                      <div><strong>I. Introduction—</strong>Your PDF and Word exports match this page 1:1.</div>
                     </div>
                   </div>
                 </div>
@@ -578,7 +954,7 @@
             </div>
 
             <div class="theme-strip">
-              <span class="theme-strip-label">Preview all 8 themes:</span>
+              <span class="theme-strip-label">Click any color mood below to test eye-comfort themes inside the app:</span>
               <div id="theme-pills" class="theme-pills"></div>
             </div>
           </div>
@@ -586,153 +962,265 @@
       </div>
     </section>
 
-    <!-- INSIDE THE WORKSPACE & SCHOLAR GUIDE -->
-    <section class="section section-alt" id="workspace">
+    <!-- INTERACTIVE VIDEO-STYLE GUIDED TOUR -->
+    <section class="section section-sky" id="tour">
       <div class="container">
         <div class="section-head">
-          <div class="section-kicker">Inside the Workspace</div>
-          <h2>Every manuscript stage in one structured sidebar</h2>
+          <div class="section-kicker">Interactive Walkthrough</div>
+          <h2>Take a guided tour of Scholar Studio before you install</h2>
           <p class="section-desc">
-            Navigate your entire paper without switching tools. Each tab focuses on a concrete publishing task, backed by the built-in Scholar Guide.
+            Press <strong>Play Tour</strong> (or click any button below) to watch how every tab works—explained in simple, everyday English.
+          </p>
+        </div>
+
+        <div class="tour-shell">
+          <div class="tour-controls-bar">
+            <div class="tour-ctrl-left">
+              <button id="tour-play-btn" type="button" class="tour-btn tour-btn-play">Pause Tour</button>
+              <button id="tour-prev-btn" type="button" class="tour-btn">&larr; Prev</button>
+              <button id="tour-next-btn" type="button" class="tour-btn">Next &rarr;</button>
+            </div>
+            <span id="tour-step-badge" class="tour-step-badge">Step 1 of 8 · Outline</span>
+          </div>
+
+          <div class="tour-progress-track">
+            <div id="tour-progress-fill" class="tour-progress-fill"></div>
+          </div>
+
+          <div id="tour-chapters" class="tour-chapters"></div>
+
+          <div class="tour-stage">
+            <div class="tour-app-frame" id="tour-app-frame">
+              <div id="tour-spotlight" class="tour-spotlight" style="left:90px;top:72px;"></div>
+
+              <div class="tour-app-topbar">
+                <div style="display:flex;gap:6px;align-items:center;">
+                  <strong style="color:#0F172A;">Scholar Studio</strong>
+                  <span style="padding:2px 7px;border-radius:4px;background:#F1F5F9;border:1px solid #CBD5E1;">Import &#9662;</span>
+                  <span id="tour-export-pill" style="padding:2px 7px;border-radius:4px;background:#F1F5F9;border:1px solid #CBD5E1;">Export &#9662;</span>
+                  <span style="padding:2px 7px;border-radius:4px;background:#F1F5F9;border:1px solid #CBD5E1;">Settings</span>
+                </div>
+                <div style="display:flex;gap:6px;align-items:center;">
+                  <span id="tour-guide-pill" style="padding:3px 9px;border-radius:5px;background:#E0F2FE;color:#0369A1;font-weight:700;">Scholar Guide</span>
+                  <span style="padding:3px 9px;border-radius:5px;background:#0F766E;color:#FFFFFF;font-weight:700;">96% Ready</span>
+                  <span id="tour-pdf-pill" style="padding:3px 9px;border-radius:5px;background:#C2410C;color:#FFFFFF;font-weight:700;">Export PDF</span>
+                </div>
+              </div>
+
+              <div class="tour-app-panes">
+                <aside class="tour-sidebar">
+                  <div class="tour-sb-tabs">
+                    <div class="tour-sb-tab" data-tab="config">Config</div>
+                    <div class="tour-sb-tab active" data-tab="outline">Outline</div>
+                    <div class="tour-sb-tab" data-tab="journal">Journal</div>
+                    <div class="tour-sb-tab" data-tab="vault">Vault</div>
+                    <div class="tour-sb-tab" data-tab="shield">Shield</div>
+                  </div>
+                  <div id="tour-sb-body" class="tour-sb-body"></div>
+                </aside>
+
+                <div class="tour-editor">
+                  <div class="tour-ed-bar">
+                    <span class="tour-ed-btn">B</span>
+                    <span class="tour-ed-btn" style="font-style:italic;">I</span>
+                    <span class="tour-ed-btn">B+I</span>
+                    <span class="tour-ed-btn">Clear</span>
+                    <span class="tour-ed-btn">Undo</span>
+                    <span class="tour-ed-btn">Redo</span>
+                  </div>
+                  <div id="tour-ed-card" class="tour-ed-card"></div>
+                </div>
+
+                <div class="tour-preview">
+                  <div class="tour-prev-bar">
+                    <span>Live A4 Preview</span>
+                    <span id="tour-edit-preview-btn" class="tour-prev-toggle">Edit in Preview: OFF</span>
+                  </div>
+                  <div id="tour-a4-sheet" class="tour-a4-sheet"></div>
+
+                  <div id="tour-guide-drawer" class="tour-guide-drawer">
+                    <strong style="color:#0369A1;display:block;margin-bottom:4px;">Scholar Guide (Offline Helper)</strong>
+                    <div style="color:#334155;">
+                      "Need help? Ask me what any button does—like how to add a figure, check Shield warnings, or export your final PDF."
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="tour-caption-card">
+            <div>
+              <span id="tour-cap-where" class="tour-cap-where">Left Sidebar &rarr; Outline Tab</span>
+              <h3 id="tour-cap-title" class="tour-cap-title">1. Outline — Organize your paper's sections</h3>
+              <p id="tour-cap-desc" class="tour-cap-desc"></p>
+            </div>
+            <div class="tour-cap-tip">
+              <strong>Beginner Tip</strong>
+              <span id="tour-cap-tip-text"></span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PLAIN-ENGLISH GUIDE TO EVERY SECTION -->
+    <section class="section section-white" id="workspace">
+      <div class="container">
+        <div class="section-head">
+          <div class="section-kicker">Inside the App</div>
+          <h2>Every section explained in plain English</h2>
+          <p class="section-desc">
+            No confusing jargon. Here is what every tab and tool in Scholar Studio does and when you will use it.
           </p>
         </div>
 
         <div class="grid-3">
           <article class="card">
-            <div class="card-icon">
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><circle cx="4" cy="6" r="1"/><circle cx="4" cy="12" r="1"/><circle cx="4" cy="18" r="1"/></svg>
+            <div class="card-top">
+              <div class="card-icon">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><circle cx="4" cy="6" r="1"/><circle cx="4" cy="12" r="1"/><circle cx="4" cy="18" r="1"/></svg>
+              </div>
+              <span class="card-where">Left Sidebar</span>
             </div>
-            <h3>Outline</h3>
-            <p>Organize sections, abstracts, figures, tables, and LaTeX equations in a hierarchical Paper Tree with full Undo/Redo history.</p>
+            <h3>Outline (Paper Structure)</h3>
+            <p>This is your paper's table of contents—Title, Abstract, Introduction, Figures, and Tables. Click any part to write, or drag sections up and down to reorder them.</p>
           </article>
 
           <article class="card">
-            <div class="card-icon">
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>
+            <div class="card-top">
+              <div class="card-icon orange">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+              </div>
+              <span class="card-where">Left Sidebar</span>
             </div>
-            <h3>Config</h3>
-            <p>Set target venue typography, column layout, page-limit caps, and English Dialect (Auto-detect, US English, or UK English).</p>
+            <h3>Config (Page &amp; Style Setup)</h3>
+            <p>Choose how your paper looks: 1-column or 2-column layout, font size, page limit (like 6 or 8 pages), and US or UK English spelling—using simple dropdowns.</p>
           </article>
 
           <article class="card">
-            <div class="card-icon">
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/></svg>
+            <div class="card-top">
+              <div class="card-icon">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/></svg>
+              </div>
+              <span class="card-where">Left Sidebar</span>
             </div>
-            <h3>Journal</h3>
-            <p>Search and lock publication constraints for your target journal or conference before exporting your camera-ready draft.</p>
+            <h3>Journal (Target Rules &amp; Recent Papers)</h3>
+            <p>Check what a real journal or conference expects (IEEE, Scopus, Springer, Elsevier), lock those rules onto your draft, and explore a 3-year literature table.</p>
           </article>
 
           <article class="card">
-            <div class="card-icon">
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><path d="M16 3h5v5"/><path d="M8 3H3v5"/><path d="M12 22v-8.3a4 4 0 0 0-1.172-2.872L3 3"/><path d="m15 9 6-6"/></svg>
+            <div class="card-top">
+              <div class="card-icon orange">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M16 3h5v5"/><path d="M8 3H3v5"/><path d="M12 22v-8.3a4 4 0 0 0-1.172-2.872L3 3"/><path d="m15 9 6-6"/></svg>
+              </div>
+              <span class="card-where">Left Sidebar</span>
             </div>
-            <h3>BibTeX / Vault</h3>
-            <p>Import and export <code>.bib</code> and <code>.ris</code> references, enforce first-appearance <code>[1], [2]</code> numbering, and screen Crossref DOIs for retractions.</p>
+            <h3>Vault (BibTeX &amp; Reference Shelf)</h3>
+            <p>Your personal folder for saving reference papers, PDFs, and BibTeX (<code>.bib</code> / <code>.ris</code>) citations. Insert <code>[1]</code>, <code>[2]</code> citations cleanly without typing them by hand.</p>
           </article>
 
           <article class="card">
-            <div class="card-icon">
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>
+            <div class="card-top">
+              <div class="card-icon">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>
+              </div>
+              <span class="card-where">Left Sidebar</span>
             </div>
-            <h3>Shield</h3>
-            <p>6-category Submission Readiness Scorecard (0–100%) checking structure, figure DPI (&ge;300 DPI), sequential callouts, and persistent Ignore rules.</p>
+            <h3>Shield (Safety Check Before Submitting)</h3>
+            <p>Acts like a spell-and-rule checker for research papers. It catches blurry images, missing figure mentions, unused references, and gives you a Readiness Score (0–100%).</p>
           </article>
 
           <article class="card">
-            <div class="card-icon">
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+            <div class="card-top">
+              <div class="card-icon orange">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>
+              </div>
+              <span class="card-where">Right Preview + TopBar</span>
             </div>
-            <h3>Scholar Guide</h3>
-            <p>Built-in offline assistant that guides new users step-by-step through Outline, Config, Journal, Citations, Shield, Themes, and Export.</p>
+            <h3>Edit in Preview &amp; Scholar Guide</h3>
+            <p>Turn on <strong>Edit in Preview</strong> to fix typos directly on the A4 paper page. Stuck on a step? Open <strong>Scholar Guide</strong> for plain-English help anytime.</p>
           </article>
         </div>
       </div>
     </section>
 
-    <!-- HOW IT WORKS -->
-    <section class="section" id="how-it-works">
+    <!-- HOW IT WORKS (3 SIMPLE STEPS) -->
+    <section class="section section-warm" id="how-it-works">
       <div class="container">
         <div class="section-head">
-          <div class="section-kicker">How It Works</div>
-          <h2>From rough notes to submission bundle in 3 steps</h2>
-          <p class="section-desc">No fragile TeX distributions or cloud accounts required.</p>
+          <div class="section-kicker">3 Simple Steps</div>
+          <h2>From blank page to publish-ready paper</h2>
+          <p class="section-desc">You do not need to install LaTeX or create any online account.</p>
         </div>
 
         <div class="grid-3">
           <div class="card">
             <span class="step-num">1</span>
-            <h3>Outline &amp; Draft Offline</h3>
-            <p>Build your Paper Tree sections, paste text cleanly with Smart Paste, and format bold/italic/math with instant local saving.</p>
+            <h3>Add your sections &amp; write</h3>
+            <p>Open <strong>Outline</strong>, pick a section like Introduction, and type normally. Use Bold, Italic, Undo/Redo, and Smart Paste to keep text clean.</p>
           </div>
           <div class="card">
             <span class="step-num">2</span>
-            <h3>Verify &amp; Refine</h3>
-            <p>Check your 6-category Shield Readiness Scorecard, verify figure DPI and sequential callouts, and screen citations via Crossref.</p>
+            <h3>Check with Shield &amp; Vault</h3>
+            <p>Add your references in <strong>Vault</strong> and open <strong>Shield</strong> to fix any missing citations, blurry figures, or spelling slips.</p>
           </div>
           <div class="card">
             <span class="step-num">3</span>
-            <h3>Export Camera-Ready</h3>
-            <p>Generate multi-page <code>.pdf</code>, Word <code>.docx</code>, Overleaf-ready <code>.tex</code>, <code>.bib</code>/<code>.ris</code>, or a complete submission <code>.zip</code> with 1:1 A4 preview parity.</p>
+            <h3>Export publish-ready files</h3>
+            <p>Click <strong>Export</strong> to save a clean multi-page <code>.pdf</code>, Word <code>.docx</code>, LaTeX <code>.tex</code>, or a full submission <code>.zip</code> that matches your preview.</p>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- ADVANTAGES & FEATURES -->
-    <section class="section section-alt" id="features">
+    <!-- WHY USE SCHOLAR STUDIO -->
+    <section class="section section-white" id="features">
       <div class="container">
         <div class="section-head">
-          <div class="section-kicker">Why Scholar Studio</div>
-          <h2>Built for long-form academic focus and privacy</h2>
-          <p class="section-desc">Designed to replace eye-straining web tools and manual LaTeX boilerplate.</p>
+          <div class="section-kicker">Why Beginners &amp; Researchers Choose It</div>
+          <h2>Built for comfort, clarity, and privacy</h2>
+          <p class="section-desc">Everything stays on your Windows PC, with calm themes that protect your eyes during long writing sessions.</p>
         </div>
 
-        <div class="grid-3">
+        <div class="grid-2">
           <div class="card">
-            <h3>6-Category Readiness Scorecard</h3>
-            <p>Instant deterministic linting across Structure, Citations, Figures &amp; DPI, Consistency, Disclosures, and Page Target.</p>
+            <h3>What you see is what you export</h3>
+            <p>The white A4 page on the right matches your exported PDF and Word file—no surprise page breaks after you export.</p>
           </div>
           <div class="card">
-            <h3>1:1 Live Preview &amp; Multi-Export</h3>
-            <p>Crisp white <code>#FFFFFF</code> A4 two-column preview matches exported <code>.pdf</code>, <code>.docx</code>, <code>.tex</code>, <code>.bib</code>, <code>.ris</code>, and <code>.zip</code> packages.</p>
+            <h3>100% private &amp; offline-first</h3>
+            <p>Your drafts stay inside <code>Documents/Scholar Studio</code> on your own computer. No login wall and no cloud lock-in.</p>
           </div>
           <div class="card">
-            <h3>Verified Citations &amp; Smart Paste</h3>
-            <p>Strips hidden zero-width characters on paste while preserving LaTeX math `$...$` and `[N]` citation keys intact.</p>
+            <h3>8 Eye-Comfort Color Themes</h3>
+            <p>Switch inside <strong>Settings</strong> between light and dark moods—every button and label stays crisp and easy to read.</p>
           </div>
           <div class="card">
-            <h3>8 Contrast-Locked Comfort Themes</h3>
-            <p>Switch inside Settings between Light and Dark moods verified at &ge;4.5:1 WCAG contrast for all-day comfort.</p>
-          </div>
-          <div class="card">
-            <h3>100% Local-First &amp; Private</h3>
-            <p>Manuscripts stay on your machine in <code>Documents/Scholar Studio</code> with crash-safe atomic saves and zero forced login.</p>
-          </div>
-          <div class="card">
-            <h3>Undo/Redo &amp; Crash-Safe Saves</h3>
-            <p>Multi-step editing history and automatic dirty-state close prompts protect every revision before you exit.</p>
+            <h3>Safe Undo/Redo &amp; Crash Protection</h3>
+            <p>Step backward or forward while editing, and get automatic prompts before closing unsaved work.</p>
           </div>
         </div>
       </div>
     </section>
 
     <!-- SYSTEM REQUIREMENTS & SMARTSCREEN -->
-    <section class="section">
+    <section class="section section-sky">
       <div class="container">
         <div class="req-box">
           <div>
             <h3>System Requirements</h3>
             <ul>
-              <li>Windows 10 or Windows 11 (64-bit x64)</li>
-              <li>Offline-first local installer (no external TeX install required)</li>
-              <li>Release checksums &amp; metadata published in <a href="https://github.com/raghavagarikapaati/Scholar-Studio-Releases/releases/latest">latest.yml / Release Assets</a></li>
+              <li>Windows 10 or Windows 11 (64-bit)</li>
+              <li>Offline-first local installer (no external LaTeX setup needed)</li>
+              <li>Checksums &amp; release details on <a href="https://github.com/raghavagarikapaati/Scholar-Studio-Releases/releases/latest">GitHub Releases</a></li>
             </ul>
           </div>
           <div>
             <h3>Windows SmartScreen Note</h3>
             <p>
-              Because Scholar Studio is an independent open-source desktop build without a paid EV code-signing certificate, Windows SmartScreen may show a prompt on first launch.
-              Click <strong>More info</strong> &rarr; <strong>Run anyway</strong> to launch the installer.
+              Because Scholar Studio is an independent open-source app without a paid Microsoft signing certificate, Windows may show a blue SmartScreen popup on first launch.
+              Click <strong>More info</strong> &rarr; <strong>Run anyway</strong> to install safely.
             </p>
           </div>
         </div>
@@ -742,7 +1230,7 @@
 
   <footer class="site-footer">
     <div class="container footer-inner">
-      <div>Scholar Studio &mdash; Offline Research Writing &amp; IEEE/Scopus Formatting Workspace</div>
+      <div>Scholar Studio &mdash; Simple Offline Research Writing &amp; Publish-Ready Formatting App</div>
       <div class="footer-links">
         <a href="https://github.com/raghavagarikapaati/Scholar-Studio-Releases/releases">All Releases</a>
         <a href="https://github.com/raghavagarikapaati/Scholar-Studio-Releases/releases/latest">Changelog</a>
@@ -752,6 +1240,7 @@
   </footer>
 
   <script>
+    /* 1. 8-Theme Hero Mockup Switcher */
     var MOCKUP_THEMES = [
       { id: 'academic-light', name: 'Academic Blue', sw: ['#2563EB', '#0F766E', '#142D4E'], vars: { '--mk-app':'#F5F7FA','--mk-surface':'#FFFFFF','--mk-sub':'#F1F5F9','--mk-sidebar':'#142D4E','--mk-sidebar-active':'#24466D','--mk-sidebar-fg':'#F1F5F9','--mk-sidebar-muted':'#CBD5E1','--mk-text':'#172033','--mk-muted':'#475569','--mk-border':'#E2E8F0','--mk-primary':'#2563EB','--mk-primary-fg':'#FFFFFF','--mk-secondary':'#0F766E','--mk-secondary-fg':'#FFFFFF' } },
       { id: 'midnight-dark', name: 'Midnight Slate', sw: ['#2563EB', '#2DD4BF', '#111C2E'], vars: { '--mk-app':'#0B1220','--mk-surface':'#162235','--mk-sub':'#1E2D42','--mk-sidebar':'#111C2E','--mk-sidebar-active':'#203653','--mk-sidebar-fg':'#F1F5F9','--mk-sidebar-muted':'#94A3B8','--mk-text':'#F1F5F9','--mk-muted':'#A8B5C7','--mk-border':'#2B3A50','--mk-primary':'#2563EB','--mk-primary-fg':'#FFFFFF','--mk-secondary':'#2DD4BF','--mk-secondary-fg':'#0B1220' } },
@@ -769,9 +1258,7 @@
 
     function setMockupTheme(id) {
       var t = MOCKUP_THEMES.find(function (x) { return x.id === id; }) || MOCKUP_THEMES[0];
-      Object.keys(t.vars).forEach(function (k) {
-        mockupEl.style.setProperty(k, t.vars[k]);
-      });
+      Object.keys(t.vars).forEach(function (k) { mockupEl.style.setProperty(k, t.vars[k]); });
       titleEl.textContent = 'Scholar Studio — ' + t.name;
       document.querySelectorAll('.theme-pill').forEach(function (btn) {
         btn.classList.toggle('active', btn.getAttribute('data-theme-id') === t.id);
@@ -791,12 +1278,239 @@
     });
     setMockupTheme('academic-light');
 
+    /* 2. Interactive Video-Style 8-Step Guided Tour */
+    var TOUR_STEPS = [
+      {
+        id: 'outline',
+        tab: 'outline',
+        chapLabel: '1. Outline',
+        where: 'Left Sidebar → Outline Tab',
+        title: '1. Outline — Organize your paper sections',
+        desc: 'Think of Outline as your paper’s table of contents. Every part—Title, Abstract, Introduction, Figures, and Tables—sits here as a neat item you can click or drag to reorder.',
+        tip: 'Start here first! Add a section, click it, and type inside the center box. Section numbers (I, II, III) update automatically.',
+        spotTarget: '[data-tab="outline"]',
+        editPreview: false,
+        showGuide: false,
+        sidebarHtml: '<div class="tour-sb-item hi">Title &amp; Authors</div><div class="tour-sb-item hi">I. Introduction</div><div class="tour-sb-item">II. Related Work</div><div class="tour-sb-item">III. Proposed Method</div><div class="tour-sb-item">IV. Results &amp; Table 1</div><div class="tour-sb-item">+ Add Section / Figure</div>',
+        editorHtml: '<strong>Editing: I. Introduction</strong><p style="margin:6px 0 0;color:#475569;">Type your paragraph in plain English here. Use B / I buttons for bold or italic, and Undo/Redo anytime.</p>',
+        previewHtml: '<div style="font-weight:700;text-align:center;margin-bottom:4px;">Your Paper Title</div><div style="text-align:center;color:#475569;font-size:8px;margin-bottom:6px;">Author Name · University</div><div><strong>I. INTRODUCTION</strong><br/>Your Introduction appears here in clean journal columns as soon as you type.</div>'
+      },
+      {
+        id: 'config',
+        tab: 'config',
+        chapLabel: '2. Config',
+        where: 'Left Sidebar → Config Tab',
+        title: '2. Config — Set page layout & language style',
+        desc: 'Config lets you choose how your paper is formatted without touching code: 1-column or 2-column layout, font size, maximum page limit, and US or UK English.',
+        tip: 'Pick your target layout once at the start—like IEEE 2-column or 1-column thesis—and Scholar Studio handles margins and spacing for you.',
+        spotTarget: '[data-tab="config"]',
+        editPreview: false,
+        showGuide: false,
+        sidebarHtml: '<div class="tour-sb-item hi">Layout: 2-Column IEEE</div><div class="tour-sb-item">Page Limit: 6 Pages</div><div class="tour-sb-item">Font: Times 10pt</div><div class="tour-sb-item hi">English: US English</div>',
+        editorHtml: '<strong>Config Applied Automatically</strong><p style="margin:6px 0 0;color:#475569;">Changing Config updates the white A4 preview on the right immediately—no LaTeX packages to install.</p>',
+        previewHtml: '<div style="font-weight:700;text-align:center;margin-bottom:4px;">2-Column IEEE Format</div><div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:4px;"><div><strong>Abstract—</strong>Margins and font sizes match your Config choice.</div><div><strong>I. Intro—</strong>Page counter: 1 / 6 pages.</div></div>'
+      },
+      {
+        id: 'journal',
+        tab: 'journal',
+        chapLabel: '3. Journal',
+        where: 'Left Sidebar → Journal Tab',
+        title: '3. Journal — Match journal rules & check recent papers',
+        desc: 'Not sure what IEEE, Scopus, Springer, or Elsevier expects? Search a target journal in the Journal tab, check its rules, and lock them onto your paper.',
+        tip: 'Locking a journal preset keeps your page limit and formatting aligned before you spend hours writing.',
+        spotTarget: '[data-tab="journal"]',
+        editPreview: false,
+        showGuide: false,
+        sidebarHtml: '<div class="tour-sb-item hi">Target: IEEE Access / Scopus</div><div class="tour-sb-item">Rule: Max 8 pages · 300+ DPI</div><div class="tour-sb-item hi">Lock Journal Rules: ON</div><div class="tour-sb-item">3-Year Literature Matrix</div>',
+        editorHtml: '<strong>Journal Rules Locked</strong><p style="margin:6px 0 0;color:#475569;">Your draft now checks itself against the selected journal’s page cap and citation format.</p>',
+        previewHtml: '<div style="font-weight:700;text-align:center;margin-bottom:4px;">IEEE / Scopus Aligned</div><div><strong>Rule Check:</strong><br/>• Page target: 8 pages<br/>• Citation style: [1], [2]<br/>• Literature gap table ready</div>'
+      },
+      {
+        id: 'vault',
+        tab: 'vault',
+        chapLabel: '4. Vault (BibTeX)',
+        where: 'Left Sidebar → Vault Tab',
+        title: '4. Vault — Store references & BibTeX citations',
+        desc: 'Vault is your personal shelf for reference papers and BibTeX (.bib / .ris) entries. Save your sources here once and insert [1], [2] citations cleanly in one click.',
+        tip: 'Never number citations by hand! Vault keeps [1], [2], [3] in exact order of first appearance.',
+        spotTarget: '[data-tab="vault"]',
+        editPreview: false,
+        showGuide: false,
+        sidebarHtml: '<div class="tour-sb-item hi">[1] Smith et al. (2025)</div><div class="tour-sb-item">[2] Lee &amp; Patel (2024)</div><div class="tour-sb-item">Import .bib / .ris File</div><div class="tour-sb-item">Saved PDF Notes (2)</div>',
+        editorHtml: '<strong>Cite in One Click</strong><p style="margin:6px 0 0;color:#475569;">"Prior studies show strong accuracy gains [1], [2]."<br/>References are formatted automatically at the end.</p>',
+        previewHtml: '<div style="font-weight:700;margin-bottom:4px;">REFERENCES</div><div>[1] A. Smith, "Edge Writing Systems," 2025.<br/>[2] K. Lee, "Structured Authoring," 2024.</div>'
+      },
+      {
+        id: 'shield',
+        tab: 'shield',
+        chapLabel: '5. Shield',
+        where: 'Left Sidebar → Shield Tab',
+        title: '5. Shield — Catch mistakes before submitting',
+        desc: 'Shield is your pre-submission safety check. It scans your paper for blurry figures, missing citations, spelling mix-ups, and gives you a clear 0–100% Readiness Score.',
+        tip: 'Fix warnings right from Shield, or click Ignore if a warning does not apply to your paper.',
+        spotTarget: '[data-tab="shield"]',
+        editPreview: false,
+        showGuide: false,
+        sidebarHtml: '<div class="tour-sb-item hi">Readiness Score: 96%</div><div class="tour-sb-item">Structure: Passed</div><div class="tour-sb-item">Figures (300+ DPI): Passed</div><div class="tour-sb-item">1 Minor Consistency Tip</div>',
+        editorHtml: '<strong>Shield Safety Report</strong><p style="margin:6px 0 0;color:#475569;">All figures are cited in order (Fig. 1, Fig. 2), every [1] reference is used, and zero broken links were found.</p>',
+        previewHtml: '<div style="font-weight:700;color:#0F766E;margin-bottom:4px;">96% Publish-Ready</div><div>&#10003; Title &amp; Abstract valid<br/>&#10003; Sequential citations<br/>&#10003; High-res figures verified</div>'
+      },
+      {
+        id: 'edit-preview',
+        tab: 'outline',
+        chapLabel: '6. Edit in Preview',
+        where: 'Right Pane → Edit in Preview Toggle',
+        title: '6. Edit in Preview — Fix typos directly on the page',
+        desc: 'Spot a small typo while reading the white A4 preview? Turn on "Edit in Preview", click directly on that sentence on the page, and fix it right there.',
+        tip: 'Changes you make in Preview sync straight back to your main draft automatically.',
+        spotTarget: '#tour-edit-preview-btn',
+        editPreview: true,
+        showGuide: false,
+        sidebarHtml: '<div class="tour-sb-item hi">I. Introduction</div><div class="tour-sb-item">II. Related Work</div><div class="tour-sb-item">III. Proposed Method</div>',
+        editorHtml: '<strong>Synced with Preview</strong><p style="margin:6px 0 0;color:#475569;">When Edit in Preview is ON, you can polish wording directly on the A4 sheet without hunting for the paragraph box.</p>',
+        previewHtml: '<div style="font-weight:700;margin-bottom:4px;">Click to Edit Directly:</div><div style="background:#FFF7ED;padding:5px;border-radius:4px;border:1px solid #FDBA74;">"Our offline workspace saves <strong>40%</strong> formatting time." (Editing live...)</div>'
+      },
+      {
+        id: 'guide',
+        tab: 'outline',
+        chapLabel: '7. Scholar Guide',
+        where: 'Top Bar → Scholar Guide Button',
+        title: '7. Scholar Guide — Built-in help anytime',
+        desc: 'Scholar Guide is a friendly assistant built right into the app. If you ever forget what a button does, open Scholar Guide for clear step-by-step instructions.',
+        tip: 'Scholar Guide works 100% offline—no internet or external AI account needed.',
+        spotTarget: '#tour-guide-pill',
+        editPreview: false,
+        showGuide: true,
+        sidebarHtml: '<div class="tour-sb-item hi">I. Introduction</div><div class="tour-sb-item">II. Related Work</div><div class="tour-sb-item">III. Proposed Method</div>',
+        editorHtml: '<strong>Guided Help Inside the App</strong><p style="margin:6px 0 0;color:#475569;">Ask Scholar Guide about Outline, Config, Journal, Vault, Shield, Themes, or Exporting your paper.</p>',
+        previewHtml: '<div style="font-weight:700;margin-bottom:4px;">I. INTRODUCTION</div><div>Structured writing keeps your focus on ideas while Scholar Guide helps with every button.</div>'
+      },
+      {
+        id: 'export',
+        tab: 'shield',
+        chapLabel: '8. Export',
+        where: 'Top Bar → Export ▾ or Export PDF',
+        title: '8. Export — Save your publish-ready files',
+        desc: 'When your Shield score looks good, click Export to save a multi-page PDF, Word (.docx), LaTeX (.tex), BibTeX (.bib), or a complete submission .zip folder.',
+        tip: 'Your exported PDF matches the white A4 preview page-for-page—no clipped pages or broken columns.',
+        spotTarget: '#tour-pdf-pill',
+        editPreview: false,
+        showGuide: false,
+        sidebarHtml: '<div class="tour-sb-item hi">Readiness Score: 98%</div><div class="tour-sb-item">Multi-page PDF Ready</div><div class="tour-sb-item">Word (.docx) Ready</div><div class="tour-sb-item">LaTeX (.tex) + .zip Ready</div>',
+        editorHtml: '<strong>Ready to Publish!</strong><p style="margin:6px 0 0;color:#475569;">Choose PDF for submission, DOCX for co-authors, or ZIP for a complete journal upload package.</p>',
+        previewHtml: '<div style="font-weight:700;color:#0369A1;margin-bottom:4px;">Export Complete</div><div>&#10003; manuscript.pdf (6 pages)<br/>&#10003; manuscript.docx<br/>&#10003; submission_bundle.zip</div>'
+      }
+    ];
+
+    var currentStep = 0;
+    var isPlaying = true;
+    var tourTimer = null;
+
+    var chapsWrap = document.getElementById('tour-chapters');
+    var playBtn = document.getElementById('tour-play-btn');
+    var prevBtn = document.getElementById('tour-prev-btn');
+    var nextBtn = document.getElementById('tour-next-btn');
+    var stepBadge = document.getElementById('tour-step-badge');
+    var progFill = document.getElementById('tour-progress-fill');
+    var spotEl = document.getElementById('tour-spotlight');
+    var sbBody = document.getElementById('tour-sb-body');
+    var edCard = document.getElementById('tour-ed-card');
+    var a4Sheet = document.getElementById('tour-a4-sheet');
+    var editPrevBtn = document.getElementById('tour-edit-preview-btn');
+    var guideDrawer = document.getElementById('tour-guide-drawer');
+    var capWhere = document.getElementById('tour-cap-where');
+    var capTitle = document.getElementById('tour-cap-title');
+    var capDesc = document.getElementById('tour-cap-desc');
+    var capTip = document.getElementById('tour-cap-tip-text');
+
+    TOUR_STEPS.forEach(function (s, idx) {
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'tour-chap-btn';
+      b.textContent = s.chapLabel;
+      b.setAttribute('data-step-idx', String(idx));
+      b.onclick = function () {
+        pauseTour();
+        renderTourStep(idx);
+      };
+      chapsWrap.appendChild(b);
+    });
+
+    var tourFrame = document.getElementById('tour-app-frame');
+    function updateSpotlight(selector) {
+      var target = tourFrame.querySelector(selector);
+      if (!target) return;
+      var fRect = tourFrame.getBoundingClientRect();
+      var tRect = target.getBoundingClientRect();
+      spotEl.style.left = (tRect.left - fRect.left + tRect.width / 2) + 'px';
+      spotEl.style.top = (tRect.top - fRect.top + tRect.height / 2) + 'px';
+    }
+
+    function renderTourStep(idx) {
+      currentStep = (idx + TOUR_STEPS.length) % TOUR_STEPS.length;
+      var s = TOUR_STEPS[currentStep];
+
+      stepBadge.textContent = 'Step ' + (currentStep + 1) + ' of ' + TOUR_STEPS.length + ' · ' + s.chapLabel.replace(/^\d+\.\s*/, '');
+      progFill.style.width = (((currentStep + 1) / TOUR_STEPS.length) * 100) + '%';
+
+      document.querySelectorAll('.tour-chap-btn').forEach(function (btn, i) {
+        btn.classList.toggle('active', i === currentStep);
+      });
+      document.querySelectorAll('.tour-sb-tab').forEach(function (tab) {
+        tab.classList.toggle('active', tab.getAttribute('data-tab') === s.tab);
+      });
+
+      sbBody.innerHTML = s.sidebarHtml;
+      edCard.innerHTML = s.editorHtml;
+      a4Sheet.innerHTML = s.previewHtml;
+      a4Sheet.classList.toggle('editable-ring', !!s.editPreview);
+      editPrevBtn.textContent = s.editPreview ? 'Edit in Preview: ON' : 'Edit in Preview: OFF';
+      editPrevBtn.classList.toggle('active', !!s.editPreview);
+      guideDrawer.classList.toggle('visible', !!s.showGuide);
+
+      requestAnimationFrame(function () { updateSpotlight(s.spotTarget); });
+
+      capWhere.textContent = s.where;
+      capTitle.textContent = s.title;
+      capDesc.textContent = s.desc;
+      capTip.textContent = s.tip;
+    }
+    window.addEventListener('resize', function () {
+      updateSpotlight(TOUR_STEPS[currentStep].spotTarget);
+    });
+
+    function startTour() {
+      isPlaying = true;
+      playBtn.textContent = 'Pause Tour';
+      clearInterval(tourTimer);
+      tourTimer = setInterval(function () {
+        renderTourStep(currentStep + 1);
+      }, 5200);
+    }
+
+    function pauseTour() {
+      isPlaying = false;
+      playBtn.textContent = 'Play Tour';
+      clearInterval(tourTimer);
+    }
+
+    playBtn.onclick = function () {
+      if (isPlaying) pauseTour();
+      else startTour();
+    };
+    prevBtn.onclick = function () { pauseTour(); renderTourStep(currentStep - 1); };
+    nextBtn.onclick = function () { pauseTour(); renderTourStep(currentStep + 1); };
+
+    renderTourStep(0);
+    startTour();
+
+    /* 3. Dynamic GitHub Releases .exe Fetcher */
     fetch('https://api.github.com/repos/raghavagarikapaati/Scholar-Studio-Releases/releases/latest')
       .then(function (r) { return r.ok ? r.json() : null; })
       .then(function (rel) {
         if (!rel || !rel.tag_name) return;
         document.getElementById('nav-version').textContent = rel.tag_name;
-        document.getElementById('version-badge').textContent = 'Offline Desktop App · ' + rel.tag_name;
+        document.getElementById('version-badge').lastChild.textContent = ' Offline Desktop App · ' + rel.tag_name;
         var exe = (rel.assets || []).find(function (a) { return /\.exe$/i.test(a.name) && !/portable/i.test(a.name); })
           || (rel.assets || []).find(function (a) { return /\.exe$/i.test(a.name); });
         var dlUrl = (exe && exe.browser_download_url) || rel.html_url;
@@ -807,7 +1521,7 @@
         document.getElementById('download-btn').lastChild.textContent = ' Download ' + rel.tag_name + ' for Windows (.exe)';
         if (rel.published_at) {
           document.getElementById('release-meta').textContent =
-            'Windows 10 / 11 (64-bit) · Published ' + new Date(rel.published_at).toLocaleDateString() + ' · 100% Local Storage';
+            'Windows 10 / 11 (64-bit) · Published ' + new Date(rel.published_at).toLocaleDateString() + ' · Works 100% Offline';
         }
       })
       .catch(function () {});
