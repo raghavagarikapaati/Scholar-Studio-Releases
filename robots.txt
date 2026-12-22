@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://raghavagarikapaati.github.io/Scholar-Studio-Releases/sitemap.xml
