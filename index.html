@@ -118,6 +118,14 @@
             "@type": "Answer",
             "text": "Yes. Every manuscript, draft, figure, and reference stays stored locally on your Windows PC. There is no cloud lock-in and no manuscript content is ever uploaded."
           }
+        },
+        {
+          "@type": "Question",
+          "name": "Which conference and journal templates work, and how do I use Shield proofreading?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Upload a .tex template under Config -> Upload Downloaded Manuscript Template to auto-configure IEEE Conference/Journal, CVPR/ICCV, ICLR, NeurIPS/ICML, ACM, Springer, or Elsevier layouts. Write in Evidence-First mode (Methods and Results first), store references in Vault, then open Shield before exporting to verify IEEE style rules, acronym re-definitions, citation order, placeholders, and SI unit spacing."
+          }
         }
       ]
     }
@@ -1609,6 +1617,46 @@
               <div class="micro-recent-row"><span><strong>Thesis Chapter 3</strong></span><span class="mono" style="font-size:10px;color:var(--muted-soft);">Yesterday</span></div>
             </div>
           </article>
+
+          <!-- Card 6: Multi-Venue Template Engine -->
+          <article class="bento-card">
+            <div>
+              <h3>Multi-Venue Template Engine</h3>
+              <p>In <strong>Config &rarr; Upload Template</strong>, drop any <code>.tex</code> file from IEEE, CVPR/ICCV, ICLR, NeurIPS/ICML, ACM, Springer, or Elsevier. Paper size, columns, margins, fonts, and citation style configure automatically with zero IEEE macro leaks on export.</p>
+            </div>
+            <div class="micro-ui">
+              <div class="micro-dd-list">
+                <div class="micro-dd-item"><span>IEEE</span><span>2-col &middot; Letter</span></div>
+                <div class="micro-dd-item"><span>CVPR</span><span>2-col &middot; 8p</span></div>
+                <div class="micro-dd-item"><span>ICLR</span><span>1-col &middot; 10p</span></div>
+                <div class="micro-dd-item"><span>ACM / LNCS</span><span>Auto-detect</span></div>
+              </div>
+            </div>
+          </article>
+
+          <!-- Card 7: Shield Proofreading & IEEE Rules -->
+          <article class="bento-card">
+            <div>
+              <h3>Shield &amp; IEEE Proofreading Rules</h3>
+              <p>Before exporting, open <strong>Shield</strong> to catch Abstract citations, <code>Fig.</code> vs <code>Figure</code> style, <code>TABLE I</code> numerals, out-of-order <code>[n]</code> citations, leftover <code>TODO</code>/<code>xxx</code> placeholders, Abstract&rarr;Body acronym repeats, SI units, and US/UK dialect drift.</p>
+            </div>
+            <div class="micro-ui">
+              <div class="micro-recent-row"><span><strong>Abstract citations</strong></span><span class="mono" style="font-size:10px;color:var(--teal);">Checked</span></div>
+              <div class="micro-recent-row"><span><strong>Citation order [1]&rarr;[n]</strong></span><span class="mono" style="font-size:10px;color:var(--teal);">Checked</span></div>
+            </div>
+          </article>
+
+          <!-- Card 8: Offline Citation Audit & Vault -->
+          <article class="bento-card">
+            <div>
+              <h3>Offline Citation Audit &amp; Vault</h3>
+              <p>Store BibTeX/RIS entries locally in <strong>Vault</strong> and audit uncited references, broken <code>[n]</code> keys, missing DOIs/years, and precision/recall coverage offline before submission.</p>
+            </div>
+            <div class="micro-ui">
+              <div class="micro-recent-row"><span><strong>Broken [n] keys</strong></span><span class="mono" style="font-size:10px;color:var(--muted-soft);">0 found</span></div>
+              <div class="micro-recent-row"><span><strong>BibTeX / RIS Vault</strong></span><span class="mono" style="font-size:10px;color:var(--muted-soft);">Local</span></div>
+            </div>
+          </article>
         </div>
 
         <!-- On-Demand Beginner Walkthrough Launcher -->
@@ -1772,6 +1820,13 @@
             <summary>Is my research paper data kept private and local?</summary>
             <div class="faq-answer">
               Yes. Every manuscript, draft, figure, and reference stays stored locally on your Windows PC. There is no cloud lock-in and no manuscript content is ever uploaded.
+            </div>
+          </details>
+
+          <details class="faq-item">
+            <summary>Which conference and journal templates work, and how do I use Shield proofreading?</summary>
+            <div class="faq-answer">
+              Upload any <code>.tex</code> template under <strong>Config &rarr; Upload Downloaded Manuscript Template</strong> to auto-configure IEEE Conference/Journal, CVPR/ICCV, ICLR, NeurIPS/ICML, ACM, Springer, or Elsevier layouts (paper size, columns, margins, fonts, and citation style). Draft in <strong>Evidence-First</strong> order (Methods &amp; Results first), keep references in <strong>Vault</strong>, then open <strong>Shield</strong> before exporting to fix Abstract citations, <code>Fig.</code> vs <code>Figure</code> style, <code>TABLE I</code> numerals, citation order, <code>TODO</code>/<code>xxx</code> leftovers, acronym re-definitions, SI units, and US/UK dialect drift.
             </div>
           </details>
         </div>
